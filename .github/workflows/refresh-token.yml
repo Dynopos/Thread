@@ -1,0 +1,36 @@
+name: Perbaharui Token Threads
+
+# Token Threads tamat selepas 60 hari. Workflow ini memperbaharuinya setiap
+# 2 minggu dan simpan semula sebagai secret, supaya tuan tak perlu buat manual.
+# Perlu secret GH_PAT (lihat README). Tanpa GH_PAT, workflow ini dilangkau.
+
+on:
+  schedule:
+    - cron: "23 2 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Perbaharui token
+        env:
+          OLD_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::GH_PAT belum ditetapkan. Perbaharui token Threads secara manual sebelum 60 hari."
+            exit 0
+          fi
+          RESP=$(curl -sS --fail-with-body -G "https://graph.threads.net/refresh_access_token" \
+            --data-urlencode "grant_type=th_refresh_token" \
+            --data-urlencode "access_token=$OLD_TOKEN") || { echo "Gagal: $RESP"; exit 1; }
+          NEW_TOKEN=$(echo "$RESP" | jq -r '.access_token')
+          if [ -z "$NEW_TOKEN" ] || [ "$NEW_TOKEN" = "null" ]; then
+            echo "Tiada token baru dalam jawapan."; exit 1
+          fi
+          echo "::add-mask::$NEW_TOKEN"
+          gh secret set THREADS_ACCESS_TOKEN --repo "$REPO" --body "$NEW_TOKEN"
+          echo "Token diperbaharui. Tamat dalam $(echo "$RESP" | jq -r '.expires_in') saat."

@@ -1,0 +1,52 @@
+name: Auto Post Threads
+
+on:
+  schedule:
+    # Waktu dalam UTC. Malaysia = UTC + 8 jam.
+    - cron: "7 1 * * *"    # 9:07 pagi
+    - cron: "37 4 * * *"   # 12:37 tengah hari
+    - cron: "7 12 * * *"   # 8:07 malam
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Uji sahaja (jana ayat tapi tak post)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Jana dan post
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: python autopost.py
+
+      - name: Simpan sejarah post
+        run: |
+          if git diff --quiet history.json; then exit 0; fi
+          git config user.name "autopost-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history.json
+          git commit -m "Sejarah post dikemas kini"
+          git pull --rebase
+          git push

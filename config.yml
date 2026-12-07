@@ -1,0 +1,60 @@
+# ==========================================================
+#  TETAPAN AUTO POST THREADS
+#  Tuan cuma perlu ubah fail ini. Tukar semua yang dalam "..."
+# ==========================================================
+
+# --- Tentang akaun tuan ---
+profil:
+  niche: "produk dapur & rumah, tips jimat untuk keluarga"
+  sasaran: "ibu bapa bekerja umur 25-45 di Malaysia"
+  gaya_bahasa: >
+    Bahasa Melayu santai gaya Malaysia, macam bersembang dengan kawan.
+    Boleh guna slang ringan (camni, takpe, best gila). Ayat pendek-pendek.
+    Elak bahasa terlalu formal atau bunyi macam iklan TV.
+
+# --- Produk / link affiliate (sistem gilir satu demi satu) ---
+# "pengalaman_sebenar" PENTING: AI hanya akan cerita pengalaman yang tuan tulis
+# di sini. Ia tidak akan reka testimoni atau keputusan palsu.
+produk:
+  - nama: "Contoh: Pemotong Sayur 5-in-1"
+    harga: "RM29"
+    kelebihan:
+      - "potong bawang tak sampai 1 minit"
+      - "senang cuci, boleh masuk sinki terus"
+    pengalaman_sebenar: "Saya guna setiap pagi untuk masak bekal anak. Jimat masa lebih kurang 10 minit."
+    link: "https://contoh.com/link-affiliate-anda"
+
+  - nama: "Contoh: Bekas Kedap Udara Set 10"
+    harga: "RM45"
+    kelebihan:
+      - "sayur tahan lebih lama dalam peti ais"
+      - "boleh susun bertingkat, peti ais nampak kemas"
+    pengalaman_sebenar: ""
+    link: "https://contoh.com/link-affiliate-2"
+
+# --- Jenis post (bergilir supaya akaun tak nampak macam asyik menjual) ---
+jenis_post:
+  - arahan: "Soft-sell: mula dengan situasi harian yang relatable, produk masuk secara halus, tiada desakan beli."
+    guna_produk: true
+  - arahan: "Tips berguna dalam niche. Sebut produk sekali sahaja di hujung sebagai pilihan."
+    guna_produk: true
+  - arahan: "Post nilai sahaja: tips atau pemerhatian berguna. JANGAN sebut sebarang produk."
+    guna_produk: false
+  - arahan: "Masalah lalu penyelesaian: buka dengan masalah biasa sasaran, tunjuk produk sebagai salah satu jalan keluar."
+    guna_produk: true
+  - arahan: "Engagement: tanya soalan ringan kepada follower tentang topik niche. Tiada jualan."
+    guna_produk: false
+
+# --- Di mana letak link ---
+#   komen = post dulu tanpa link, kemudian link diletak dalam reply sendiri (biasanya reach lebih baik)
+#   post  = link terus dalam post
+#   tiada = tak letak link langsung
+link:
+  letak_di: "komen"
+  ayat_komen: "Yang saya guna ni 👇"
+
+# --- Peraturan tambahan untuk AI ---
+peraturan_tambahan:
+  - "Maksimum 2 emoji."
+  - "Jangan buat dakwaan kesihatan, kewangan atau keputusan yang melampau."
+  - "Jangan guna hashtag."
